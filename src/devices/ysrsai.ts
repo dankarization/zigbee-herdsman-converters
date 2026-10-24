@@ -19,6 +19,7 @@ export const definitions: DefinitionWithExtend[] = [
         vendor: "YSRSAI",
         description: "Zigbee LED controller (WW/CW)",
         extend: [tuya.modernExtend.tuyaLight({colorTemp: {range: [153, 500]}})],
+        meta: {moveToLevelWithOnOffDisable: true, noOffTransitionWhenOff: true}, // https://github.com/Koenkk/zigbee-herdsman-converters/issues/12248
         configure: (device, coordinatorEndpoint) => {
             device.getEndpoint(1).saveClusterAttributeKeyValue("lightingColorCtrl", {colorCapabilities: 0x10});
         },
@@ -29,5 +30,6 @@ export const definitions: DefinitionWithExtend[] = [
         vendor: "YSRSAI",
         description: "Zigbee LED controller (Dimmer)",
         extend: [tuya.modernExtend.tuyaLight({configureReporting: true})],
+        meta: {moveToLevelWithOnOffDisable: true, noOffTransitionWhenOff: true}, // https://github.com/Koenkk/zigbee-herdsman-converters/issues/12248
     },
 ];
